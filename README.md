@@ -1,27 +1,37 @@
-ï»¿# jike_bishi
+# jike_bishi
 
-äºŒåˆ†ç±»é¢„æµ‹é¡¹ç›®ï¼ˆç”¨æˆ·æ˜¯å¦ä¼šåœ¨é¦–æ¬¡æ’­æ”¾å 1 ä¸ªæœˆå†…å¤æ’­ï¼‰ã€‚
+¶ş·ÖÀàÔ¤²âÏîÄ¿£¨ÓÃ»§ÊÇ·ñ»áÔÚÊ×´Î²¥·Åºó 1 ¸öÔÂÄÚ¸´²¥£©¡£
 
-## ç›®å½•
-- `src/feature_engineering.py`: ç‰¹å¾å·¥ç¨‹
-- `src/train.py`: åˆ†ç»„äº¤å‰éªŒè¯è®­ç»ƒï¼ˆæŒ‰ `uid` åˆ†ç»„ï¼‰
-- `src/main.py`: è®­ç»ƒ + ç”Ÿæˆ `result.csv` + ä¿å­˜æ¨¡å‹å·¥ä»¶
-- `src/inference.py`: è¯»å–å·¥ä»¶åå¯¹ `test.csv` æ¨ç†
+## Ä¿Â¼
+- `src/feature_engineering.py`: ÌØÕ÷¹¤³Ì
+- `src/train.py`: ·Ö×é½»²æÑéÖ¤ÑµÁ·£¨°´ `uid` ·Ö×é£©£¬´¿ CatBoost
+- `src/main.py`: ÑµÁ· + Éú³É `result.csv` + ±£´æÄ£ĞÍ¹¤¼ş + Êä³ö bad case ±¨¸æ
+- `src/inference.py`: ¶ÁÈ¡¹¤¼şºó¶Ô `test.csv` ÍÆÀí
 
-## è¿è¡Œæ–¹å¼
-1. è®­ç»ƒå¹¶ç”Ÿæˆæäº¤æ–‡ä»¶ï¼š
+## ÔËĞĞ·½Ê½
+1. È«Á¿ baseline ÑµÁ·²¢Éú³ÉÌá½»ÎÄ¼ş£º
 
 ```bash
 python src/main.py
 ```
 
-2. ä»…æ¨ç†ï¼ˆåŸºäºå·²ä¿å­˜å·¥ä»¶ï¼‰ï¼š
+2. ¿ìËÙµü´ú£¨Ğ¡Ñù±¾ + ÉÙÂÖ´Î£©Ê¾Àı£º
+
+```bash
+python src/main.py --train-sample 200000 --iterations 600 --n-splits 3 --verbose 100
+```
+
+3. ½öÍÆÀí£¨»ùÓÚÒÑ±£´æ¹¤¼ş£©£º
 
 ```bash
 python src/inference.py --data-dir data --artifact-dir artifacts --output result.csv
 ```
 
-## è¾“å‡º
-- `result.csv`ï¼ˆæ ¼å¼ï¼š`id,label`ï¼‰
-- `artifacts/lgbm_models.pkl`
+## Êä³ö
+- `result.csv`£¨¸ñÊ½£º`id,label`£©
+- `artifacts/catboost_models.pkl`
 - `artifacts/preprocess.pkl`
+- `artifacts/oof_predictions.csv`
+- `artifacts/bad_cases.csv`
+- `artifacts/bad_case_segment_summary.csv`
+- `artifacts/bad_case_metrics.json`

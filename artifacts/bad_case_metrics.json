@@ -1,0 +1,8 @@
+{
+  "oof_auc_proxy_note": "Use printed OOF AUC from train loop as canonical.",
+  "sample_count": 200000,
+  "error_count": 71518,
+  "error_rate_at_0_5": 0.35759,
+  "false_negative_rate_at_0_5": 0.20581,
+  "false_positive_rate_at_0_5": 0.15178
+}
